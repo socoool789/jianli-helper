@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResumeStrategyProposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "focus_statement",
+    "section_order",
+    "material_decisions",
+    "skill_order",
+    "keyword_plan",
+    "page_plan",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0"]},
+    "focus_statement": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "section_order": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["summary", "skills", "experiences", "projects", "education", "other"]
+      }
+    },
+    "material_decisions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/materialDecision"}
+    },
+    "skill_order": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/skillPriority"}
+    },
+    "keyword_plan": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/keywordPlan"}
+    },
+    "page_plan": {"$ref": "#/$defs/pagePlan"},
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "maxLength": 500}
+    }
+  },
+  "$defs": {
+    "idList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "materialDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_material_ids",
+        "decision",
+        "priority",
+        "fact_ids",
+        "evidence_ids",
+        "linked_requirement_ids",
+        "emphasis",
+        "bullet_budget"
+      ],
+      "properties": {
+        "source_material_ids": {"$ref": "#/$defs/idList"},
+        "decision": {"type": "string", "enum": ["include", "deemphasize", "exclude"]},
+        "priority": {"type": "integer", "minimum": 0, "maximum": 100},
+        "fact_ids": {"$ref": "#/$defs/idList"},
+        "evidence_ids": {"$ref": "#/$defs/idList"},
+        "linked_requirement_ids": {"$ref": "#/$defs/idList"},
+        "emphasis": {"type": "string", "minLength": 1, "maxLength": 1000},
+        "bullet_budget": {"type": "integer", "minimum": 0, "maximum": 8}
+      }
+    },
+    "skillPriority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill_name", "priority", "source_material_ids", "fact_ids", "evidence_ids", "linked_requirement_ids"],
+      "properties": {
+        "skill_name": {"type": "string", "minLength": 1, "maxLength": 200},
+        "priority": {"type": "integer", "minimum": 0, "maximum": 100},
+        "source_material_ids": {"$ref": "#/$defs/idList"},
+        "fact_ids": {"$ref": "#/$defs/idList"},
+        "evidence_ids": {"$ref": "#/$defs/idList"},
+        "linked_requirement_ids": {"$ref": "#/$defs/idList"}
+      }
+    },
+    "keywordPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keyword", "use_status", "linked_requirement_ids", "source_material_ids", "fact_ids", "evidence_ids", "reason"],
+      "properties": {
+        "keyword": {"type": "string", "minLength": 1, "maxLength": 200},
+        "use_status": {"type": "string", "enum": ["use", "avoid"]},
+        "linked_requirement_ids": {"$ref": "#/$defs/idList"},
+        "source_material_ids": {"$ref": "#/$defs/idList"},
+        "fact_ids": {"$ref": "#/$defs/idList"},
+        "evidence_ids": {"$ref": "#/$defs/idList"},
+        "reason": {"type": "string", "minLength": 1, "maxLength": 1000}
+      }
+    },
+    "sectionAllocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["section_type", "priority", "target_percent"],
+      "properties": {
+        "section_type": {
+          "type": "string",
+          "enum": ["summary", "skills", "experiences", "projects", "education", "other"]
+        },
+        "priority": {"type": "integer", "minimum": 0, "maximum": 100},
+        "target_percent": {"type": "integer", "minimum": 0, "maximum": 100}
+      }
+    },
+    "pagePlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_pages", "allocations", "overflow_policy"],
+      "properties": {
+        "target_pages": {"type": "integer", "minimum": 1, "maximum": 3},
+        "allocations": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/sectionAllocation"}
+        },
+        "overflow_policy": {"type": "string", "minLength": 1, "maxLength": 1000}
+      }
+    }
+  }
+}

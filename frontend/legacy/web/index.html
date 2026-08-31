@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="resume-api-token" content="{{ api_token }}">
+    <title>本地智能简历生成器</title>
+    <link rel="stylesheet" href="/static/app.css">
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">LOCAL · PRIVATE · STATELESS</p>
+        <h1>智能简历生成器</h1>
+        <p class="subtitle">事实固定，表达动态。每次生成都是独立的 Codex 调用。</p>
+      </div>
+      <div id="codex-status" class="status-chip pending" aria-live="polite">正在检查 Codex…</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel form-panel" aria-labelledby="input-title">
+        <div class="section-heading">
+          <span>生成信息</span>
+          <h2 id="input-title">Resume Inputs</h2>
+        </div>
+
+        <label for="jd">岗位 JD <strong>*</strong></label>
+        <textarea id="jd" rows="12" placeholder="粘贴 BOSS 直聘、招聘官网或任意格式的岗位描述……"></textarea>
+        <p class="hint">支持纯文本、Markdown、列表、JSON 风格、中英文混排和混乱换行。</p>
+
+        <div class="label-row">
+          <label for="experience">个人经历 <strong>*</strong></label>
+          <button id="load-cache" type="button" class="text-button" {% if not cache_available %}disabled{% endif %}>载入上次保存经历</button>
+        </div>
+        <textarea id="experience" rows="15" placeholder="粘贴完整个人经历。无需整理成固定格式。"></textarea>
+        <label class="check-row">
+          <input id="save-experience" type="checkbox">
+          <span>生成成功前先将本次原始经历保存到本地（覆盖上次缓存）</span>
+        </label>
+
+        <label for="output-dir">输出目录 <strong>*</strong></label>
+        <div class="inline-field">
+          <input id="output-dir" type="text" value="{{ default_output_dir }}" autocomplete="off">
+          <button id="save-settings" type="button" class="secondary">保存目录</button>
+        </div>
+
+        <button id="generate" type="button" class="primary">生成定制简历</button>
+        <p class="privacy-note">经历只写入本地缓存并发送给本机已登录的 Codex CLI；服务不读取其他 Goal 或历史会话。</p>
+      </section>
+
+      <aside class="panel result-panel" aria-labelledby="result-title">
+        <div class="section-heading">
+          <span>生成状态</span>
+          <h2 id="result-title">Generation Status</h2>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
+        <p id="status-message" class="status-message" aria-live="polite">等待生成</p>
+        <div id="error-box" class="message-box error hidden" role="alert"></div>
+        <div id="warning-box" class="message-box warning hidden"></div>
+
+        <div id="result-box" class="result-box hidden">
+          <p class="result-label">DOCX</p>
+          <code id="docx-path"></code>
+          <div class="actions">
+            <button id="open-docx" type="button" class="secondary">打开 DOCX</button>
+            <button id="open-folder" type="button" class="secondary">打开文件夹</button>
+          </div>
+          <div id="pdf-result" class="hidden">
+            <p class="result-label">PDF</p>
+            <code id="pdf-path"></code>
+            <button id="open-pdf" type="button" class="secondary">打开 PDF</button>
+          </div>
+        </div>
+
+        <div class="flow-note">
+          <h3>一次生成会做什么</h3>
+          <ol>
+            <li>理解自由格式经历并建立原文证据。</li>
+            <li>按当前 JD 选择、排序与改写真实事实。</li>
+            <li>用 AI 和 Python 双重检查事实与责任等级。</li>
+            <li>按固定模板生成可编辑 DOCX，并尽力附带 PDF。</li>
+          </ol>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>

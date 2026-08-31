@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JDAnalysisProposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "target",
+    "core_requirements",
+    "preferred_requirements",
+    "implicit_requirements",
+    "keywords",
+    "competency_weights",
+    "matched_experiences",
+    "gaps",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0"]},
+    "target": {"$ref": "#/$defs/target"},
+    "core_requirements": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/explicitRequirement"}
+    },
+    "preferred_requirements": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/explicitRequirement"}
+    },
+    "implicit_requirements": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/implicitRequirement"}
+    },
+    "keywords": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1, "maxLength": 100}
+    },
+    "competency_weights": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/competencyWeight"}
+    },
+    "matched_experiences": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/match"}
+    },
+    "gaps": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/gap"}
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "maxLength": 500}
+    }
+  },
+  "$defs": {
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["company", "role", "business_domain", "seniority"],
+      "properties": {
+        "company": {"type": ["string", "null"], "maxLength": 300},
+        "role": {"type": "string", "minLength": 1, "maxLength": 300},
+        "business_domain": {"type": ["string", "null"], "maxLength": 300},
+        "seniority": {"type": ["string", "null"], "maxLength": 200}
+      }
+    },
+    "requirementCategory": {
+      "type": "string",
+      "enum": ["responsibility", "technology", "experience", "domain", "education", "competency", "other"]
+    },
+    "explicitRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement_index", "category", "text", "importance", "jd_source_excerpt"],
+      "properties": {
+        "requirement_index": {"type": "integer", "minimum": 0},
+        "category": {"$ref": "#/$defs/requirementCategory"},
+        "text": {"type": "string", "minLength": 1, "maxLength": 1000},
+        "importance": {"type": "integer", "minimum": 0, "maximum": 100},
+        "jd_source_excerpt": {"type": "string", "minLength": 1, "maxLength": 2000}
+      }
+    },
+    "implicitRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement_index", "category", "text", "importance", "basis_requirement_indices"],
+      "properties": {
+        "requirement_index": {"type": "integer", "minimum": 0},
+        "category": {"$ref": "#/$defs/requirementCategory"},
+        "text": {"type": "string", "minLength": 1, "maxLength": 1000},
+        "importance": {"type": "integer", "minimum": 0, "maximum": 100},
+        "basis_requirement_indices": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "competencyWeight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["competency", "weight", "requirement_indices"],
+      "properties": {
+        "competency": {"type": "string", "minLength": 1, "maxLength": 300},
+        "weight": {"type": "integer", "minimum": 0, "maximum": 100},
+        "requirement_indices": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirement_index",
+        "match_level",
+        "source_material_ids",
+        "fact_ids",
+        "evidence_ids",
+        "reason"
+      ],
+      "properties": {
+        "requirement_index": {"type": "integer", "minimum": 0},
+        "match_level": {"type": "string", "enum": ["strong", "partial", "weak"]},
+        "source_material_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "fact_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "evidence_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "reason": {"type": "string", "minLength": 1, "maxLength": 1000}
+      }
+    },
+    "gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement_index", "severity", "reason"],
+      "properties": {
+        "requirement_index": {"type": "integer", "minimum": 0},
+        "severity": {"type": "string", "enum": ["hard", "soft", "unknown"]},
+        "reason": {"type": "string", "minLength": 1, "maxLength": 1000}
+      }
+    }
+  }
+}

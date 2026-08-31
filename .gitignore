@@ -1,0 +1,31 @@
+.venv/
+frontend/node_modules/
+frontend/coverage/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tmp/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local-only runtime data. Never publish real resume content or AI task history.
+data/*
+!data/.gitkeep
+logs/*
+!logs/.gitkeep
+outputs/*
+!outputs/.gitkeep
+
+# Internal execution/audit notes contain machine-specific paths and are not release docs.
+STATUS.md
+docs/REFACTOR_AUDIT.md

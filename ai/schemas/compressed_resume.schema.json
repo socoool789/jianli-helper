@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CompressedResumePlan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "summary_rewrite",
+    "bullet_rewrites",
+    "removals",
+    "spacing_recommendation",
+    "estimated_reduction",
+    "facts_preserved",
+    "unresolved_overflow",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["1.0"]
+    },
+    "summary_rewrite": {
+      "$ref": "#/$defs/summaryRewrite"
+    },
+    "bullet_rewrites": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/bulletRewrite"
+      }
+    },
+    "removals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/removal"
+      }
+    },
+    "spacing_recommendation": {
+      "type": "string",
+      "enum": ["none", "tighten_within_template"]
+    },
+    "estimated_reduction": {
+      "type": "string",
+      "enum": ["none", "small", "medium", "large"]
+    },
+    "facts_preserved": {
+      "type": "boolean"
+    },
+    "unresolved_overflow": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "summaryRewrite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "json_pointer",
+        "original_text",
+        "compressed_text",
+        "fact_ids",
+        "evidence_ids"
+      ],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["keep", "replace", "remove"]
+        },
+        "json_pointer": {
+          "type": "string"
+        },
+        "original_text": {
+          "type": "string"
+        },
+        "compressed_text": {
+          "type": ["string", "null"]
+        },
+        "fact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "bulletRewrite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "json_pointer",
+        "original_text",
+        "compressed_text",
+        "fact_ids",
+        "evidence_ids",
+        "priority"
+      ],
+      "properties": {
+        "json_pointer": {
+          "type": "string"
+        },
+        "original_text": {
+          "type": "string"
+        },
+        "compressed_text": {
+          "type": "string"
+        },
+        "fact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "priority": {
+          "type": "integer"
+        }
+      }
+    },
+    "removal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["json_pointer", "item_type", "priority", "fact_ids", "evidence_ids", "reason"],
+      "properties": {
+        "json_pointer": {
+          "type": "string"
+        },
+        "item_type": {
+          "type": "string",
+          "enum": ["summary", "bullet", "project", "experience", "skill", "education_detail"]
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "fact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

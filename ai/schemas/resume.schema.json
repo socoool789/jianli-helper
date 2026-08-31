@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResumeDocument",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "target_company",
+    "target_role",
+    "jd_keywords_used",
+    "summary",
+    "skill_groups",
+    "experiences",
+    "projects",
+    "education",
+    "fact_warnings"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["1.0"]
+    },
+    "target_company": {
+      "type": ["string", "null"]
+    },
+    "target_role": {
+      "type": "string"
+    },
+    "jd_keywords_used": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "$ref": "#/$defs/resumeSummary"
+    },
+    "skill_groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/skillGroup"
+      }
+    },
+    "experiences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resumeExperience"
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resumeProject"
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resumeEducation"
+      }
+    },
+    "fact_warnings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/factWarning"
+      }
+    }
+  },
+  "$defs": {
+    "resumeSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "fact_ids", "evidence_ids", "priority"],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "fact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "priority": {
+          "type": "integer"
+        }
+      }
+    },
+    "skillGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "skills"],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resumeSkill"
+          }
+        }
+      }
+    },
+    "resumeSkill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_skill_id", "name", "evidence_ids", "priority"],
+      "properties": {
+        "source_skill_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "priority": {
+          "type": "integer"
+        }
+      }
+    },
+    "resumeExperience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_experience_id",
+        "company",
+        "role",
+        "start_date",
+        "end_date",
+        "location",
+        "priority",
+        "bullets"
+      ],
+      "properties": {
+        "source_experience_id": {
+          "type": "string"
+        },
+        "company": {
+          "type": ["string", "null"]
+        },
+        "role": {
+          "type": ["string", "null"]
+        },
+        "start_date": {
+          "type": ["string", "null"]
+        },
+        "end_date": {
+          "type": ["string", "null"]
+        },
+        "location": {
+          "type": ["string", "null"]
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resumeBullet"
+          }
+        }
+      }
+    },
+    "resumeProject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_project_id",
+        "name",
+        "role",
+        "start_date",
+        "end_date",
+        "priority",
+        "bullets"
+      ],
+      "properties": {
+        "source_project_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": ["string", "null"]
+        },
+        "role": {
+          "type": ["string", "null"]
+        },
+        "start_date": {
+          "type": ["string", "null"]
+        },
+        "end_date": {
+          "type": ["string", "null"]
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "bullets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resumeBullet"
+          }
+        }
+      }
+    },
+    "resumeBullet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bullet_id", "text", "responsibility_level", "fact_ids", "evidence_ids", "priority"],
+      "properties": {
+        "bullet_id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "responsibility_level": {
+          "$ref": "#/$defs/responsibilityLevel"
+        },
+        "fact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "priority": {
+          "type": "integer"
+        }
+      }
+    },
+    "resumeEducation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_education_id",
+        "school",
+        "degree",
+        "major",
+        "start_date",
+        "end_date",
+        "priority",
+        "details"
+      ],
+      "properties": {
+        "source_education_id": {
+          "type": "string"
+        },
+        "school": {
+          "type": ["string", "null"]
+        },
+        "degree": {
+          "type": ["string", "null"]
+        },
+        "major": {
+          "type": ["string", "null"]
+        },
+        "start_date": {
+          "type": ["string", "null"]
+        },
+        "end_date": {
+          "type": ["string", "null"]
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/educationDetail"
+          }
+        }
+      }
+    },
+    "educationDetail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "fact_ids", "evidence_ids", "priority"],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "fact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "priority": {
+          "type": "integer"
+        }
+      }
+    },
+    "responsibilityLevel": {
+      "type": "string",
+      "enum": ["assisted", "participated", "contributed", "owned", "led", "unspecified"]
+    },
+    "factWarning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "fact_ids", "evidence_ids", "blocking"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": ["ambiguous", "missing_evidence", "possible_overstatement", "conflict", "other"]
+        },
+        "message": {
+          "type": "string"
+        },
+        "fact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blocking": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FactGuardResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "verdict",
+    "passed",
+    "violations",
+    "corrections",
+    "approved_fact_ids",
+    "approved_evidence_ids",
+    "review_notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["1.0"]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["approved", "correction_required", "rejected"]
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "violations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/violation"
+      }
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/correction"
+      }
+    },
+    "approved_fact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approved_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "review_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "violation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "violation_id",
+        "type",
+        "severity",
+        "json_pointer",
+        "generated_text",
+        "explanation",
+        "fact_ids",
+        "evidence_ids",
+        "recommended_action"
+      ],
+      "properties": {
+        "violation_id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "technology_not_in_source",
+            "responsibility_inflation",
+            "fabricated_metric",
+            "fabricated_project",
+            "date_mismatch",
+            "company_mismatch",
+            "education_mismatch",
+            "missing_evidence",
+            "unsupported_claim",
+            "other"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["blocking", "warning"]
+        },
+        "json_pointer": {
+          "type": ["string", "null"]
+        },
+        "generated_text": {
+          "type": ["string", "null"]
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "fact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recommended_action": {
+          "type": "string",
+          "enum": ["keep", "replace", "remove", "abort"]
+        }
+      }
+    },
+    "correction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "correction_id",
+        "json_pointer",
+        "action",
+        "replacement_text",
+        "fact_ids",
+        "evidence_ids",
+        "reason"
+      ],
+      "properties": {
+        "correction_id": {
+          "type": "string"
+        },
+        "json_pointer": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string",
+          "enum": ["replace", "remove"]
+        },
+        "replacement_text": {
+          "type": ["string", "null"]
+        },
+        "fact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

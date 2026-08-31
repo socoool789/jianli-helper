@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProfileImportProposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "basic_info", "materials", "warnings"],
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0"]},
+    "basic_info": {"$ref": "#/$defs/basicInfo"},
+    "materials": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/material"}
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "maxLength": 500}
+    }
+  },
+  "$defs": {
+    "nullableFact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source_excerpt"],
+      "properties": {
+        "value": {"type": ["string", "null"], "maxLength": 500},
+        "source_excerpt": {"type": ["string", "null"], "maxLength": 1000}
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "value", "source_excerpt"],
+      "properties": {
+        "label": {"type": "string", "minLength": 1, "maxLength": 100},
+        "value": {"type": "string", "minLength": 1, "maxLength": 500},
+        "source_excerpt": {"type": "string", "minLength": 1, "maxLength": 1000}
+      }
+    },
+    "basicInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "phone", "email", "location", "links"],
+      "properties": {
+        "name": {"$ref": "#/$defs/nullableFact"},
+        "phone": {"$ref": "#/$defs/nullableFact"},
+        "email": {"$ref": "#/$defs/nullableFact"},
+        "location": {"$ref": "#/$defs/nullableFact"},
+        "links": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/link"}
+        }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "responsibility_level",
+        "technologies",
+        "quantitative_values",
+        "source_excerpt"
+      ],
+      "properties": {
+        "text": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "responsibility_level": {
+          "type": "string",
+          "enum": ["assisted", "participated", "contributed", "owned", "led", "unspecified"]
+        },
+        "technologies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 100}
+        },
+        "quantitative_values": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 100}
+        },
+        "source_excerpt": {"type": "string", "minLength": 1, "maxLength": 2000}
+      }
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material_type",
+        "title",
+        "organization",
+        "role",
+        "start_date",
+        "end_date",
+        "background",
+        "technologies",
+        "source_excerpt",
+        "facts"
+      ],
+      "properties": {
+        "material_type": {
+          "type": "string",
+          "enum": ["education", "work", "internship", "project", "skill", "achievement", "other"]
+        },
+        "title": {"type": ["string", "null"], "maxLength": 500},
+        "organization": {"type": ["string", "null"], "maxLength": 500},
+        "role": {"type": ["string", "null"], "maxLength": 500},
+        "start_date": {"type": ["string", "null"], "maxLength": 100},
+        "end_date": {"type": ["string", "null"], "maxLength": 100},
+        "background": {"type": ["string", "null"], "maxLength": 2000},
+        "technologies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 100}
+        },
+        "source_excerpt": {"type": "string", "minLength": 1, "maxLength": 4000},
+        "facts": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/fact"}
+        }
+      }
+    }
+  }
+}

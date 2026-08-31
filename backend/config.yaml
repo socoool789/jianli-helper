@@ -1,0 +1,18 @@
+server:
+  host: "127.0.0.1"
+  port: 8765
+  open_browser: true
+
+generation:
+  output_dir: "outputs"
+  target_pages: 1
+  max_input_chars: 60000
+  codex_timeout_seconds: 300
+  codex_model: null
+  keep_recent_jobs: 20
+  max_pending_jobs: 2
+  enable_pdf: true
+
+logging:
+  level: "INFO"
+  file: "logs/resume-generator.log"

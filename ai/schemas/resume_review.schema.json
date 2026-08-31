@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResumeReviewProposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "summary", "requirement_coverage", "findings", "strengths", "warnings"],
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0"]},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "requirement_coverage": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/coverage"}
+    },
+    "findings": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/finding"}
+    },
+    "strengths": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "maxLength": 500}
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "maxLength": 500}
+    }
+  },
+  "$defs": {
+    "idList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement_ids", "status", "block_ids", "notes"],
+      "properties": {
+        "requirement_ids": {"$ref": "#/$defs/idList"},
+        "status": {"type": "string", "enum": ["covered", "partial", "not_covered", "not_applicable"]},
+        "block_ids": {"$ref": "#/$defs/idList"},
+        "notes": {"type": "string", "minLength": 1, "maxLength": 1000}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "severity",
+        "message",
+        "block_ids",
+        "requirement_ids",
+        "source_material_ids",
+        "fact_ids",
+        "evidence_ids",
+        "recommended_action"
+      ],
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["fact_risk", "jd_alignment", "clarity", "redundancy", "length", "keyword", "other"]
+        },
+        "severity": {"type": "string", "enum": ["blocking", "warning", "suggestion"]},
+        "message": {"type": "string", "minLength": 1, "maxLength": 1500},
+        "block_ids": {"$ref": "#/$defs/idList"},
+        "requirement_ids": {"$ref": "#/$defs/idList"},
+        "source_material_ids": {"$ref": "#/$defs/idList"},
+        "fact_ids": {"$ref": "#/$defs/idList"},
+        "evidence_ids": {"$ref": "#/$defs/idList"},
+        "recommended_action": {"type": "string", "enum": ["keep", "inspect", "rewrite", "remove", "none"]}
+      }
+    }
+  }
+}

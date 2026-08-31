@@ -1,0 +1,429 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CandidateProfile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "basic_info",
+    "education",
+    "experiences",
+    "projects",
+    "skills",
+    "other_facts",
+    "evidence",
+    "normalization_warnings"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["1.0"]
+    },
+    "basic_info": {
+      "$ref": "#/$defs/basicInfo"
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/educationEntry"
+      }
+    },
+    "experiences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/experienceEntry"
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/projectEntry"
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/skillEntry"
+      }
+    },
+    "other_facts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/profileFact"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceRecord"
+      }
+    },
+    "normalization_warnings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/normalizationWarning"
+      }
+    }
+  },
+  "$defs": {
+    "factValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "evidence_ids"],
+      "properties": {
+        "value": {
+          "type": ["string", "null"]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "linkFact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "value", "evidence_ids"],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "basicInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "phone", "email", "location", "links"],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/factValue"
+        },
+        "phone": {
+          "$ref": "#/$defs/factValue"
+        },
+        "email": {
+          "$ref": "#/$defs/factValue"
+        },
+        "location": {
+          "$ref": "#/$defs/factValue"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/linkFact"
+          }
+        }
+      }
+    },
+    "educationEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "education_id",
+        "school",
+        "degree",
+        "major",
+        "start_date",
+        "end_date",
+        "location",
+        "details"
+      ],
+      "properties": {
+        "education_id": {
+          "type": "string"
+        },
+        "school": {
+          "$ref": "#/$defs/factValue"
+        },
+        "degree": {
+          "$ref": "#/$defs/factValue"
+        },
+        "major": {
+          "$ref": "#/$defs/factValue"
+        },
+        "start_date": {
+          "$ref": "#/$defs/factValue"
+        },
+        "end_date": {
+          "$ref": "#/$defs/factValue"
+        },
+        "location": {
+          "$ref": "#/$defs/factValue"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/profileFact"
+          }
+        }
+      }
+    },
+    "experienceEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "experience_id",
+        "employment_type",
+        "company",
+        "role",
+        "start_date",
+        "end_date",
+        "location",
+        "responsibility_level",
+        "responsibility_evidence_ids",
+        "facts"
+      ],
+      "properties": {
+        "experience_id": {
+          "type": "string"
+        },
+        "employment_type": {
+          "type": "string",
+          "enum": ["work", "internship", "other"]
+        },
+        "company": {
+          "$ref": "#/$defs/factValue"
+        },
+        "role": {
+          "$ref": "#/$defs/factValue"
+        },
+        "start_date": {
+          "$ref": "#/$defs/factValue"
+        },
+        "end_date": {
+          "$ref": "#/$defs/factValue"
+        },
+        "location": {
+          "$ref": "#/$defs/factValue"
+        },
+        "responsibility_level": {
+          "$ref": "#/$defs/responsibilityLevel"
+        },
+        "responsibility_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/profileFact"
+          }
+        }
+      }
+    },
+    "projectEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "name",
+        "role",
+        "start_date",
+        "end_date",
+        "context",
+        "technology_skill_ids",
+        "facts"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/$defs/factValue"
+        },
+        "role": {
+          "$ref": "#/$defs/factValue"
+        },
+        "start_date": {
+          "$ref": "#/$defs/factValue"
+        },
+        "end_date": {
+          "$ref": "#/$defs/factValue"
+        },
+        "context": {
+          "$ref": "#/$defs/factValue"
+        },
+        "technology_skill_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/profileFact"
+          }
+        }
+      }
+    },
+    "skillEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["skill_id", "name", "category", "usage_level", "evidence_ids"],
+      "properties": {
+        "skill_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "language",
+            "framework",
+            "library",
+            "database",
+            "middleware",
+            "cloud",
+            "devops",
+            "ai_data",
+            "tool",
+            "domain",
+            "other"
+          ]
+        },
+        "usage_level": {
+          "type": "string",
+          "enum": ["used_in_work", "used_in_project", "studied", "mentioned", "unspecified"]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "profileFact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fact_id",
+        "text",
+        "responsibility_level",
+        "technology_skill_ids",
+        "quantitative_values",
+        "evidence_ids"
+      ],
+      "properties": {
+        "fact_id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "responsibility_level": {
+          "$ref": "#/$defs/responsibilityLevel"
+        },
+        "technology_skill_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quantitative_values": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responsibilityLevel": {
+      "type": "string",
+      "enum": ["assisted", "participated", "contributed", "owned", "led", "unspecified"]
+    },
+    "evidenceRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_id", "source_excerpt", "source_section", "fact_type", "source_order"],
+      "properties": {
+        "evidence_id": {
+          "type": "string"
+        },
+        "source_excerpt": {
+          "type": "string"
+        },
+        "source_section": {
+          "type": "string",
+          "enum": [
+            "basic_info",
+            "education",
+            "work_experience",
+            "internship",
+            "project",
+            "skill",
+            "other"
+          ]
+        },
+        "fact_type": {
+          "type": "string",
+          "enum": [
+            "identity",
+            "contact",
+            "date",
+            "organization",
+            "education",
+            "role",
+            "responsibility",
+            "technology",
+            "metric",
+            "project",
+            "result",
+            "other"
+          ]
+        },
+        "source_order": {
+          "type": "integer"
+        }
+      }
+    },
+    "normalizationWarning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "related_evidence_ids", "related_fact_ids"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": ["ambiguous", "missing", "conflicting", "unverifiable", "unsupported_format", "other"]
+        },
+        "message": {
+          "type": "string"
+        },
+        "related_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "related_fact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

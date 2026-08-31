@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResumeGenerationProposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "sections", "warnings"],
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0"]},
+    "sections": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/section"}
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "maxLength": 500}
+    }
+  },
+  "$defs": {
+    "idList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "block_type",
+        "text",
+        "source_material_ids",
+        "fact_ids",
+        "evidence_ids",
+        "responsibility_level",
+        "priority"
+      ],
+      "properties": {
+        "block_type": {
+          "type": "string",
+          "enum": ["summary", "heading", "bullet", "skill", "education_detail", "other"]
+        },
+        "text": {"type": "string", "minLength": 1, "maxLength": 3000},
+        "source_material_ids": {"$ref": "#/$defs/idList"},
+        "fact_ids": {"$ref": "#/$defs/idList"},
+        "evidence_ids": {"$ref": "#/$defs/idList"},
+        "responsibility_level": {
+          "type": "string",
+          "enum": ["assisted", "participated", "contributed", "owned", "led", "unspecified"]
+        },
+        "priority": {"type": "integer", "minimum": 0, "maximum": 100}
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["section_type", "title", "blocks"],
+      "properties": {
+        "section_type": {
+          "type": "string",
+          "enum": ["summary", "skills", "experiences", "projects", "education", "other"]
+        },
+        "title": {"type": "string", "minLength": 1, "maxLength": 200},
+        "blocks": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/block"}
+        }
+      }
+    }
+  }
+}
